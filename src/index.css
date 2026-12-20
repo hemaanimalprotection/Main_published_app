@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-cairo: 'Cairo', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  }
+
+  body {
+    background-color: #FDFCF9;
+    color: #2D2D2D;
+  }
+
+  body[dir="rtl"] {
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body[dir="ltr"] {
+    font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  }
+}
+
+/* Custom Leaflet Map Adjustments */
+.leaflet-container {
+  font-family: inherit !important;
+  z-index: 10;
+  background-color: #F5F2ED !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  border: 1px solid #E5E1D8;
+  box-shadow: 0 10px 25px -5px rgba(91, 77, 63, 0.12), 0 8px 10px -6px rgba(91, 77, 63, 0.08);
+  padding: 0;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1.5;
+}
+
+/* Pulse animation for critical cases */
+@keyframes pulse-emergency {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+.animate-pulse-emergency {
+  animation: pulse-emergency 1.8s infinite ease-in-out;
+}
+
+/* HIMA Phase 02 Custom Leaflet Pins & Popups */
+.hema-custom-pin,
+.hema-volunteer-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.hema-pin-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  transition: transform 150ms ease;
+}
+
+.hema-pin-wrap--active {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.hema-pin-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hema-pin-label {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid #E5E1D8;
+  color: #5B4D3F;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.14);
+}
+
+.hema-pin-label--active {
+  background-color: #5B4D3F;
+  border-color: #5B4D3F;
+  color: #FFFFFF;
+}
+
+.hema-pin-critical-ring {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 9999px;
+  border: 2px solid #DC2626;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: hema-pin-ring 2s ease-out infinite;
+}
+
+.hema-pin-critical-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background-color: #991B1B;
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes hema-pin-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.hema-volunteer-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: transparent;
+  border: 2px solid #5B4D3F;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  transition: transform 150ms ease;
+}
+
+.hema-volunteer-dot:hover {
+  transform: scale(1.2);
+}
+
+.hema-popup {
+  padding: 11px 12px;
+  min-width: 215px;
+  max-width: 250px;
+  color: #2D2D2D;
+  text-align: right;
+  font-family: inherit;
+}
+
+.hema-popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.hema-popup-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5B4D3F;
+}
+
+.hema-popup-sev {
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hema-popup-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.hema-popup-row {
+  font-size: 11px;
+  color: #5B4D3F;
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.hema-popup-label {
+  color: #7A7167;
+  font-weight: 600;
+}
+
+.hema-popup-val {
+  color: #2D2D2D;
+}
+
+.hema-popup-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+.hema-popup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.hema-popup-btn {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #5B4D3F;
+  border-radius: 6px;
+  background-color: #5B4D3F;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.hema-popup-btn:hover {
+  background-color: #473C31;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hema-pin-critical-ring,
+  .animate-pulse-emergency {
+    animation: none;
+  }
+  .hema-pin-wrap,
+  .hema-volunteer-dot {
+    transition: none;
+  }
+}
